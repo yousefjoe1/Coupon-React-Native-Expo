@@ -8,7 +8,7 @@ const StackLayout = () => {
   return <Stack screenOptions={{ headerShown: false }}>
     <Stack.Screen name="index" />
     <Stack.Screen name="(main)/Home" />
-    {/* <Stack.Screen name="(main)/Profile" options={{ presentation: 'modal' }} /> */}
+    <Stack.Screen name="(main)/Favorites" options={{ presentation: 'modal' }} />
 
   </Stack>
 };

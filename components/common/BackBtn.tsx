@@ -1,25 +1,18 @@
+import { colors } from '@/constants/my-theme'
+import { Ionicons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
 import React from 'react'
-import { StyleSheet, TouchableOpacity } from 'react-native'
+import { StyleSheet, Text, TouchableOpacity } from 'react-native'
 
 const BackBtn = () => {
     const router = useRouter()
     return (
-        <TouchableOpacity onPress={() => router.back()}
-            style={{
-                backgroundColor: 'white', 'width': 60, height: 60, borderRadius: 50,
-                justifyContent: 'center', alignItems: 'center', overflow: 'hidden'
-            }}
+        <TouchableOpacity
+            onPress={() => router.back()}
         >
-            {/* <ImageBackground
-                source={require("@/assets/images/back-btn-2.jpg")}
-                style={{
-                    flex: 1, width: '100%', height: '100%', borderRadius: 50, justifyContent: 'center', alignItems: 'center'
-                    , transform: [{ rotate: '-90deg' }]
-                }}
-                resizeMode='stretch'
-            >
-            </ImageBackground> */}
+            <Text>
+                <Ionicons name="arrow-back-circle-outline" size={44} color={colors.primaryDark} />
+            </Text>
         </TouchableOpacity>
     )
 }

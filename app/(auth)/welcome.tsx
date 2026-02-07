@@ -1,39 +1,70 @@
-import ScreenWrapper from '@/components/common/ScreenWrapper'
+import BackBtn from '@/components/common/BackBtn'
 import { colors } from '@/constants/my-theme'
-import { useRouter } from 'expo-router'
-import React from 'react'
-import { StyleSheet, Text, TouchableOpacity } from 'react-native'
+import React, { useState } from 'react'
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import Login from './Login'
+import Register from './Register'
 
 const Welcome = () => {
-    const router = useRouter()
 
+    const [formType, setFormType] = useState<'register' | 'login'>('register')
 
 
     return (
-        <ScreenWrapper showPattern bgOpacity={0.5} style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <View style={{ flex: 1, padding: 10 }}>
 
-            <TouchableOpacity
-                onPress={
-                    () => router.push('/(auth)/Register')
-                }
-                style={{
-                    padding: 10,
-                    backgroundColor: colors.green,
-                    borderRadius: 20,
-                    marginTop: 20,
-                    width: '50%',
-                    alignItems: 'center'
-                }}>
-                <Text
+            <BackBtn />
+
+            <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 20, marginHorizontal: 20 }}>
+
+                <TouchableOpacity
+                    onPress={() => setFormType('register')}
                     style={{
-                        color: colors.white,
-                        fontSize: 18,
-                        fontWeight: 'bold',
+                        padding: 10,
+                        backgroundColor: formType === 'register' ? colors.green : colors.white,
+                        borderRadius: 20,
+                        marginTop: 20,
+                        width: '50%',
+                        alignItems: 'center'
+                    }}>
+                    <Text
+                        style={{
+                            color: formType === 'register' ? colors.white : colors.green,
+                            fontSize: 18,
+                            fontWeight: 'bold',
 
-                    }}
-                >Register</Text>
-            </TouchableOpacity>
-        </ScreenWrapper>
+                        }}
+                    >Register</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                    onPress={() => setFormType('login')}
+                    style={{
+                        padding: 10,
+                        backgroundColor: formType === 'login' ? colors.green : colors.white,
+                        borderRadius: 20,
+                        marginTop: 20,
+                        width: '50%',
+                        alignItems: 'center'
+                    }}>
+                    <Text
+                        style={{
+                            color: formType === 'login' ? colors.white : colors.green,
+                            fontSize: 18,
+                            fontWeight: 'bold',
+
+                        }}
+                    >Login</Text>
+                </TouchableOpacity>
+
+
+            </View>
+
+            {
+                formType === 'login' ? <Login /> : <Register />
+            }
+
+        </View>
     )
 }
 

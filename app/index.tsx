@@ -18,7 +18,7 @@ const FirstPage = () => {
                 <FontAwesome name="wpexplorer" size={24} color={colors.white} />
             </TouchableOpacity>
             <TouchableOpacity style={styles.button}
-                onPress={() => router.push('/(main)/Home')}>
+                onPress={() => router.push('/(auth)/welcome')}>
                 <Text style={{ color: colors.white, fontSize: 19 }}>
                     Register/Login
                 </Text>

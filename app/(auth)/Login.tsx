@@ -1,4 +1,3 @@
-import BackBtn from '@/components/common/BackBtn';
 import NinjaSpinner from '@/components/common/NinjaSpinner';
 import { useAuth } from '@/contexts/Auth';
 import React, { useState } from 'react';
@@ -11,7 +10,6 @@ import {
     TextInput,
     TouchableOpacity
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
 const Login = () => {
     const { signIn } = useAuth();
@@ -42,12 +40,7 @@ const Login = () => {
     };
 
     return (
-        <SafeAreaView style={{ flex: 1 }} >
-            {/* <ImageBackground
-                source={require("@/assets/images/login-bg.jpg")}
-                style={{ flex: 1 }}
-            > */}
-            <BackBtn />
+        < >
 
             <KeyboardAvoidingView
                 behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -91,7 +84,7 @@ const Login = () => {
             </KeyboardAvoidingView>
             {/* </ImageBackground> */}
 
-        </SafeAreaView>
+        </>
     );
 };
 

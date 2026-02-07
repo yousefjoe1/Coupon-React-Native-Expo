@@ -34,6 +34,14 @@ export default function TabLayout() {
                         tabBarIcon: ({ color }) => <Ionicons name="search" size={28} color={color} />,
                     }}
                 />
+
+                <Tabs.Screen
+                    name="Favorites"
+                    options={{
+                        title: 'Favorites',
+                        tabBarIcon: ({ color }) => <Ionicons name="heart" size={28} color={color} />,
+                    }}
+                />
             </Tabs>
         </>
     );
