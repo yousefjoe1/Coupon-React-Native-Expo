@@ -14,3 +14,13 @@ export interface CouponItem {
   expiryDate: string;
   logo: string; // رابط لوجو المتجر
 }
+
+// تعريف المنتج (Product)
+export interface Product {
+  id: string;
+  name: string;
+  image: string;
+  storeName: string; // اسم المتجر التابع له المنتج
+  link: string;
+  price: string;
+}

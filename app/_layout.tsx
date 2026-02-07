@@ -1,6 +1,5 @@
 import 'react-native-reanimated';
 
-import CustomHeader from '@/components/common/CustomHeader';
 import { Stack } from "expo-router";
 import React from "react";
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -17,7 +16,6 @@ const StackLayout = () => {
 const RootLayout = () => {
   return (
     <SafeAreaView style={{ flex: 1 }}>
-      <CustomHeader />
       <StackLayout />
     </SafeAreaView>
   );
